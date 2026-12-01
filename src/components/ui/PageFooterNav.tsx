@@ -11,7 +11,7 @@ interface PageFooterNavProps {
 export function PageFooterNav({ prev, next }: PageFooterNavProps) {
   return (
     <div className="mx-auto max-w-6xl px-5 pb-12 sm:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-400/15 pt-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-8">
         {prev ? (
           <Link
             href={prev.href}

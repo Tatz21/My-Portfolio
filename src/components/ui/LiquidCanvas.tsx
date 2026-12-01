@@ -21,7 +21,6 @@ const fragmentShader = /* glsl */ `
   uniform vec2 uResolution;
   uniform float uDark;
 
-  // Smooth 2D simplex-style value noise
   float hash(vec2 p) {
     return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
   }
@@ -55,38 +54,38 @@ const fragmentShader = /* glsl */ `
     vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
 
     vec2 mouseOffset = (uMouse - 0.5) * 0.45;
-    float t = uTime * 0.14;
+    float t = uTime * 0.16;
 
     float q = fbm(p * 1.4 + vec2(t * 0.6, -t * 0.4) + mouseOffset);
     float r = fbm(p * 1.8 + q * 1.6 + vec2(-t * 0.5, t * 0.35));
     float f = fbm(p * 1.2 + r * 1.3);
 
-    // Dark theme palette (Obsidian Mercury)
-    vec3 darkBase = vec3(0.020, 0.027, 0.047);
-    vec3 darkCyan = vec3(0.06, 0.32, 0.48);
-    vec3 darkIndigo = vec3(0.18, 0.14, 0.46);
-    vec3 darkEmerald = vec3(0.04, 0.28, 0.26);
+    // Dark theme: Obsidian Mercury Liquid Glass
+    vec3 darkBase = vec3(0.020, 0.027, 0.051);
+    vec3 darkCyan = vec3(0.06, 0.36, 0.54);
+    vec3 darkIndigo = vec3(0.20, 0.16, 0.52);
+    vec3 darkEmerald = vec3(0.04, 0.32, 0.28);
 
     vec3 darkCol = mix(darkBase, darkIndigo, smoothstep(0.22, 0.78, f));
-    darkCol = mix(darkCol, darkCyan, smoothstep(0.45, 0.92, r) * 0.72);
-    darkCol = mix(darkCol, darkEmerald, smoothstep(0.6, 0.95, q) * 0.35);
+    darkCol = mix(darkCol, darkCyan, smoothstep(0.42, 0.90, r) * 0.76);
+    darkCol = mix(darkCol, darkEmerald, smoothstep(0.58, 0.95, q) * 0.40);
 
-    // Light theme palette (Frosted Quartz)
-    vec3 lightBase = vec3(0.957, 0.965, 0.988);
-    vec3 lightSky = vec3(0.82, 0.92, 0.99);
-    vec3 lightLavender = vec3(0.88, 0.86, 0.99);
-    vec3 lightMint = vec3(0.84, 0.97, 0.93);
+    // Light theme: Frosted Quartz Liquid Glass
+    vec3 lightBase = vec3(0.949, 0.961, 0.988);
+    vec3 lightSky = vec3(0.78, 0.90, 0.99);
+    vec3 lightLavender = vec3(0.86, 0.84, 0.99);
+    vec3 lightMint = vec3(0.80, 0.97, 0.92);
 
-    vec3 lightCol = mix(lightBase, lightLavender, smoothstep(0.25, 0.78, f) * 0.75);
-    lightCol = mix(lightCol, lightSky, smoothstep(0.42, 0.90, r) * 0.72);
-    lightCol = mix(lightCol, lightMint, smoothstep(0.58, 0.95, q) * 0.45);
+    vec3 lightCol = mix(lightBase, lightLavender, smoothstep(0.24, 0.78, f) * 0.78);
+    lightCol = mix(lightCol, lightSky, smoothstep(0.40, 0.88, r) * 0.76);
+    lightCol = mix(lightCol, lightMint, smoothstep(0.56, 0.94, q) * 0.48);
 
     vec3 color = mix(lightCol, darkCol, uDark);
 
-    // Subtle pointer specular aura
+    // Pointer liquid specular aura
     float dist = length(p - (uMouse - 0.5) * vec2(aspect, 1.0));
-    float aura = exp(-dist * 2.4) * 0.14;
-    vec3 auraTint = mix(vec3(0.2, 0.55, 0.95), vec3(0.22, 0.74, 0.97), uDark);
+    float aura = exp(-dist * 2.3) * 0.16;
+    vec3 auraTint = mix(vec3(0.2, 0.58, 0.96), vec3(0.22, 0.74, 0.97), uDark);
     color += auraTint * aura;
 
     gl_FragColor = vec4(color, 1.0);

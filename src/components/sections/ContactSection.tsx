@@ -2,17 +2,10 @@
 
 import { useState, type FormEvent } from "react";
 import { motion } from "motion/react";
-import {
-  ArrowUpRight,
-  Check,
-  Copy,
-  Mail,
-  Send,
-  Sparkles,
-} from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, Send, Sparkles } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
-import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
 
 export function ContactSection() {
   const { profile } = portfolioData;
@@ -39,10 +32,9 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative pt-20 pb-36 sm:pt-28">
+    <section id="contact" className="relative pt-16 pb-20 sm:pt-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
-          eyebrow="Contact & Socials"
           title="Let's build something unforgettable."
           description="Open to ambitious product teams, freelance collaborations, and interesting technical conversations."
         />
@@ -50,14 +42,14 @@ export function ContactSection() {
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Left: Direct Email & Socials */}
           <div className="space-y-6 lg:col-span-5">
-            <LiquidGlassCard glowColor="cyan" className="p-6 sm:p-8">
+            <LiquidGlassCard tilt glowColor="cyan" className="p-6 sm:p-8">
               <div className="flex items-center gap-2 font-mono text-xs text-sky-600 dark:text-sky-300">
                 <Mail className="h-4 w-4" />
                 <span>DIRECT LINE</span>
               </div>
-              <h3 className="mt-3 font-display text-2xl font-bold text-ink">
+              <h2 className="mt-3 font-display text-2xl font-bold text-ink">
                 {profile.email}
-              </h3>
+              </h2>
               <p className="mt-2 text-sm text-ink-secondary">
                 Usually replies within 24 hours. Copy my email or drop a note
                 using the form.
@@ -84,7 +76,7 @@ export function ContactSection() {
               </motion.button>
             </LiquidGlassCard>
 
-            <LiquidGlassCard glowColor="indigo" className="p-6 sm:p-8">
+            <LiquidGlassCard tilt={false} glowColor="indigo" className="p-6 sm:p-8">
               <p className="font-mono text-xs text-ink-muted uppercase">
                 Elsewhere on the web
               </p>
@@ -115,11 +107,11 @@ export function ContactSection() {
 
           {/* Right: Interactive Message Form */}
           <div className="lg:col-span-7">
-            <LiquidGlassCard glowColor="emerald" className="h-full p-6 sm:p-8">
+            <LiquidGlassCard tilt={false} glowColor="emerald" className="h-full p-6 sm:p-8">
               <div className="flex items-center justify-between">
-                <h3 className="font-display text-xl font-bold text-ink sm:text-2xl">
+                <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">
                   Send a message
-                </h3>
+                </h2>
                 <Sparkles className="h-5 w-5 text-emerald-500 dark:text-emerald-300" />
               </div>
 
@@ -212,12 +204,12 @@ export function ContactSection() {
           </div>
         </div>
 
-        <footer className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-slate-400/15 pt-6 font-mono text-xs text-ink-muted">
+        <footer className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-6 font-mono text-xs text-ink-muted">
           <span>
-            © 2026 {profile.name}. Built with Next.js,
-            GSAP, Motion, Lenis &amp; OGL.
+            © 2026 {profile.name}. Built with Next.js, GSAP, Motion, Lenis &amp;
+            Three.js.
           </span>
-          <span>Liquid Glass · Dual Theme</span>
+          <span>Liquid Glass · 3D · Dual Theme</span>
         </footer>
       </div>
     </section>

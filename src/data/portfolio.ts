@@ -107,43 +107,53 @@ export const portfolioData = {
   services: [
     {
       id: "fullstack",
-      title: "Full-Stack Product Engineering",
+      title: "Full Stack Development",
       subtitle: "End-to-End Architecture",
       description:
-        "From database schema and edge APIs to real-time client state, I ship resilient production systems built with Next.js, TypeScript, Node.js, and PostgreSQL.",
-      tags: ["Next.js", "TypeScript", "PostgreSQL", "tRPC / GraphQL"],
+        "From database schemas and scalable APIs to responsive client state, I build complete production systems with Next.js, TypeScript, Node.js, and PostgreSQL.",
+      tags: ["Next.js", "TypeScript", "Node.js", "PostgreSQL"],
       accent: "cyan",
       span: "wide",
     },
     {
-      id: "motion-ui",
-      title: "Interactive Motion & Design Systems",
-      subtitle: "GSAP · Motion · WebGL",
-      description:
-        "Choreographed scroll narratives, spring-physics interactions, and Liquid Glass component libraries that feel alive at 60fps.",
-      tags: ["GSAP", "Motion", "Three.js / OGL", "Tailwind v4"],
-      accent: "indigo",
-      span: "normal",
-    },
-    {
-      id: "apps",
-      title: "Cross-Platform Apps & Extensions",
+      id: "app-dev",
+      title: "App Development",
       subtitle: "Mobile & Desktop",
       description:
-        "Native-feeling mobile apps with React Native / Expo and lightweight desktop utilities engineered for offline-first speed.",
-      tags: ["React Native", "Expo", "Electron", "Local-First"],
+        "Cross-platform mobile apps with React Native and Expo alongside fast desktop utilities designed for smooth gestures, offline reliability, and native feel.",
+      tags: ["React Native", "Expo", "Electron", "Offline-First"],
       accent: "emerald",
       span: "normal",
     },
     {
-      id: "ai-cloud",
-      title: "AI Workflows & Cloud Performance",
-      subtitle: "LLM Pipelines & Edge",
+      id: "web-dev",
+      title: "Web Development",
+      subtitle: "Interactive & Kinetic UI",
       description:
-        "Streaming AI interfaces, vector search pipelines, and sub-100ms global edge deployments with automated CI/CD observability.",
-      tags: ["Vercel AI", "Docker", "Redis", "Edge Workers"],
+        "High-craft websites and web apps powered by modern React, GSAP, Motion, and 3D WebGL visuals that load fast and feel memorable on every screen.",
+      tags: ["React 19", "Tailwind CSS", "GSAP", "Three.js"],
+      accent: "indigo",
+      span: "normal",
+    },
+    {
+      id: "digital-marketing",
+      title: "Digital Marketing",
+      subtitle: "Growth & Conversion",
+      description:
+        "Data-driven campaigns, conversion-focused landing funnels, social media strategy, and analytics tracking built to turn attention into measurable growth.",
+      tags: ["Conversion CRO", "Paid Campaigns", "Analytics", "Funnels"],
       accent: "amber",
       span: "wide",
+    },
+    {
+      id: "seo",
+      title: "SEO",
+      subtitle: "Search & Performance",
+      description:
+        "Technical SEO audits, semantic HTML, structured schema markup, Core Web Vitals tuning, and content architecture that help products rank and scale organically.",
+      tags: ["Technical SEO", "Core Web Vitals", "Schema.org", "Site Speed"],
+      accent: "cyan",
+      span: "normal",
     },
   ] as ServiceItem[],
 

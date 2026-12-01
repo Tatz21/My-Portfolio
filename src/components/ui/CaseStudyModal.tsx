@@ -48,7 +48,7 @@ export function CaseStudyModal({ study, onClose }: CaseStudyModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md sm:p-6"
         >
           <motion.div
             layoutId={`case-study-${study.id}`}
@@ -56,7 +56,6 @@ export function CaseStudyModal({ study, onClose }: CaseStudyModalProps) {
             transition={{ type: "spring", stiffness: 320, damping: 30 }}
             className="liquid-glass relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl p-6 sm:p-8"
           >
-            {/* Close Button */}
             <button
               type="button"
               onClick={onClose}
@@ -66,9 +65,8 @@ export function CaseStudyModal({ study, onClose }: CaseStudyModalProps) {
               <X className="h-4 w-4" />
             </button>
 
-            {/* Header */}
             <div className="pr-12">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-sky-600 dark:text-sky-300">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-sky-600 tabular-nums dark:text-sky-300">
                 <span>{study.category}</span>
                 <span>·</span>
                 <span>{study.year}</span>
@@ -83,8 +81,7 @@ export function CaseStudyModal({ study, onClose }: CaseStudyModalProps) {
               </p>
             </div>
 
-            {/* Interactive Screenshot Gallery */}
-            <div className="relative mt-6 overflow-hidden rounded-2xl border border-slate-400/20 bg-slate-950/80">
+            <div className="relative mt-6 overflow-hidden rounded-2xl border border-slate-400/20 bg-slate-950/90">
               <div className="aspect-[16/10] w-full overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.img
@@ -129,20 +126,19 @@ export function CaseStudyModal({ study, onClose }: CaseStudyModalProps) {
                 </>
               )}
 
-              <div className="flex items-center justify-between border-t border-white/10 bg-slate-950/75 px-4 py-2.5 text-xs text-slate-300">
+              <div className="flex items-center justify-between border-t border-white/10 bg-slate-950/80 px-4 py-2.5 text-xs text-slate-300">
                 <span>{study.screenshots[shotIndex]?.caption}</span>
-                <span className="font-mono text-slate-400">
+                <span className="font-mono text-slate-400 tabular-nums">
                   {shotIndex + 1} / {study.screenshots.length}
                 </span>
               </div>
             </div>
 
-            {/* Impact Metrics */}
-            <div className="mt-6 grid grid-cols-3 gap-3">
+            <div className="mt-6 grid grid-cols-3 gap-3 tabular-nums">
               {study.metrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className="rounded-2xl border border-slate-400/15 bg-slate-500/5 p-4 text-center dark:border-white/10 dark:bg-white/5"
+                  className="liquid-glass rounded-2xl p-4 text-center"
                 >
                   <p className="font-display text-xl font-bold text-ink sm:text-2xl">
                     {metric.value}
@@ -154,9 +150,8 @@ export function CaseStudyModal({ study, onClose }: CaseStudyModalProps) {
               ))}
             </div>
 
-            {/* Problem / Solution / Architecture */}
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-slate-400/15 p-4 dark:border-white/10">
+              <div className="rounded-2xl border border-[var(--border-hairline)] p-4">
                 <h4 className="font-mono text-xs font-semibold tracking-wider text-rose-500 uppercase dark:text-rose-300">
                   Problem
                 </h4>
@@ -164,7 +159,7 @@ export function CaseStudyModal({ study, onClose }: CaseStudyModalProps) {
                   {study.problem}
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-400/15 p-4 dark:border-white/10">
+              <div className="rounded-2xl border border-[var(--border-hairline)] p-4">
                 <h4 className="font-mono text-xs font-semibold tracking-wider text-emerald-600 uppercase dark:text-emerald-300">
                   Solution
                 </h4>
@@ -172,7 +167,7 @@ export function CaseStudyModal({ study, onClose }: CaseStudyModalProps) {
                   {study.solution}
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-400/15 p-4 dark:border-white/10">
+              <div className="rounded-2xl border border-[var(--border-hairline)] p-4">
                 <h4 className="font-mono text-xs font-semibold tracking-wider text-sky-600 uppercase dark:text-sky-300">
                   Architecture
                 </h4>
@@ -182,13 +177,12 @@ export function CaseStudyModal({ study, onClose }: CaseStudyModalProps) {
               </div>
             </div>
 
-            {/* Tech Stack & Links */}
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-400/15 pt-5">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-5">
               <div className="flex flex-wrap gap-2">
                 {study.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-slate-400/20 px-3 py-1 font-mono text-xs text-ink-secondary dark:border-white/10"
+                    className="liquid-glass-pill rounded-full px-3 py-1 font-mono text-xs text-ink-secondary"
                   >
                     {tech}
                   </span>

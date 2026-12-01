@@ -49,15 +49,15 @@ export function Hero3DCharacter() {
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0x7dd3fc, 2.2);
+    const keyLight = new THREE.DirectionalLight(0x7dd3fc, 2.4);
     keyLight.position.set(3.5, 4.5, 4.5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x818cf8, 2.0);
+    const rimLight = new THREE.DirectionalLight(0x818cf8, 2.2);
     rimLight.position.set(-4, 2.5, -3);
     scene.add(rimLight);
 
-    const fillLight = new THREE.PointLight(0x34d399, 1.4, 12);
+    const fillLight = new THREE.PointLight(0x34d399, 1.5, 12);
     fillLight.position.set(0, -2.5, 3.2);
     scene.add(fillLight);
 
@@ -68,41 +68,41 @@ export function Hero3DCharacter() {
     // Materials
     const shellMat = new THREE.MeshPhysicalMaterial({
       color: 0xe2e8f0,
-      roughness: 0.22,
-      metalness: 0.12,
+      roughness: 0.18,
+      metalness: 0.14,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.12,
+      clearcoatRoughness: 0.1,
     });
 
     const accentMat = new THREE.MeshPhysicalMaterial({
       color: 0x38bdf8,
       emissive: 0x0284c7,
-      emissiveIntensity: 0.45,
-      roughness: 0.2,
+      emissiveIntensity: 0.5,
+      roughness: 0.18,
       metalness: 0.35,
-      clearcoat: 0.8,
+      clearcoat: 0.9,
     });
 
     const indigoMat = new THREE.MeshPhysicalMaterial({
       color: 0x6366f1,
       emissive: 0x3730a3,
-      emissiveIntensity: 0.35,
-      roughness: 0.25,
+      emissiveIntensity: 0.4,
+      roughness: 0.22,
       metalness: 0.4,
     });
 
     const visorMat = new THREE.MeshPhysicalMaterial({
       color: 0x060b16,
-      roughness: 0.08,
-      metalness: 0.45,
+      roughness: 0.06,
+      metalness: 0.48,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.05,
+      clearcoatRoughness: 0.04,
     });
 
     const eyeMat = new THREE.MeshStandardMaterial({
       color: 0x38bdf8,
       emissive: 0x38bdf8,
-      emissiveIntensity: 2.2,
+      emissiveIntensity: 2.4,
       roughness: 0.1,
     });
 
@@ -197,12 +197,12 @@ export function Hero3DCharacter() {
 
     const glassMat = new THREE.MeshPhysicalMaterial({
       color: 0x38bdf8,
-      roughness: 0.1,
+      roughness: 0.08,
       metalness: 0.1,
-      transmission: 0.65,
+      transmission: 0.68,
       thickness: 0.6,
       transparent: true,
-      opacity: 0.82,
+      opacity: 0.86,
     });
 
     const floatingCube = new THREE.Mesh(
@@ -222,7 +222,7 @@ export function Hero3DCharacter() {
       new THREE.MeshBasicMaterial({
         color: 0x38bdf8,
         transparent: true,
-        opacity: 0.28,
+        opacity: 0.32,
       })
     );
     haloRing.rotation.x = Math.PI * 0.42;

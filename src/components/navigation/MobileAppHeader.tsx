@@ -5,14 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  ChevronLeft,
-  Download,
-  Moon,
-  Share,
-  Sun,
-  X,
-} from "lucide-react";
+import { ChevronLeft, Download, Moon, Share, Sun, X } from "lucide-react";
 
 const routeTitles: Record<string, string> = {
   "/": "Debdip",
@@ -65,9 +58,8 @@ export function MobileAppHeader() {
 
   return (
     <>
-      <header className="pwa-safe-top sticky top-0 z-40 border-b border-slate-400/15 bg-white/70 backdrop-blur-2xl md:hidden dark:border-white/10 dark:bg-[#05070c]/75">
+      <header className="pwa-safe-top sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] backdrop-blur-2xl md:hidden">
         <div className="flex h-14 items-center justify-between px-4">
-          {/* Left: App Brand or Native Back */}
           <div className="flex items-center gap-2.5">
             {isHome ? (
               <div className="flex items-center gap-2.5">
@@ -88,13 +80,12 @@ export function MobileAppHeader() {
                 href="/"
                 className="inline-flex items-center gap-1 text-sm font-semibold text-ink active:opacity-70"
               >
-                <ChevronLeft className="h-5 w-5 text-sky-500 dark:text-sky-300" />
+                <ChevronLeft className="h-5 w-5 text-[var(--accent-primary)]" />
                 <span className="font-display text-base font-bold">{title}</span>
               </Link>
             )}
           </div>
 
-          {/* Right: Install App + Theme Toggle */}
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -112,13 +103,13 @@ export function MobileAppHeader() {
                 setTheme(resolvedTheme === "dark" ? "light" : "dark")
               }
               aria-label="Toggle theme"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-400/20 bg-white/50 text-ink active:scale-95 dark:border-white/10 dark:bg-white/5"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-hairline)] text-ink active:scale-95"
             >
               {mounted ? (
                 resolvedTheme === "dark" ? (
-                  <Sun className="h-4 w-4 text-amber-300" />
+                  <Sun className="h-4 w-4 text-amber-400" />
                 ) : (
-                  <Moon className="h-4 w-4 text-indigo-600" />
+                  <Moon className="h-4 w-4 text-ink" />
                 )
               ) : (
                 <Sun className="h-4 w-4 opacity-50" />
@@ -128,7 +119,6 @@ export function MobileAppHeader() {
         </div>
       </header>
 
-      {/* Native-style Install / Add to Home Screen Bottom Sheet */}
       <AnimatePresence>
         {showInstallSheet && (
           <motion.div
@@ -136,7 +126,7 @@ export function MobileAppHeader() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setShowInstallSheet(false)}
-            className="fixed inset-0 z-[70] flex items-end bg-slate-950/60 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-[70] flex items-end bg-black/55 backdrop-blur-sm md:hidden"
           >
             <motion.div
               initial={{ y: "100%" }}
@@ -144,12 +134,12 @@ export function MobileAppHeader() {
               exit={{ y: "100%" }}
               transition={{ type: "spring", stiffness: 360, damping: 32 }}
               onClick={(e) => e.stopPropagation()}
-              className="liquid-glass pwa-safe-bottom w-full rounded-t-3xl p-6"
+              className="atelier-surface pwa-safe-bottom w-full rounded-t-3xl p-6"
             >
-              <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-slate-400/40" />
+              <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-[var(--border-strong)]" />
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 via-indigo-500 to-emerald-400 font-display text-xl font-bold text-white">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-primary)] font-display text-xl font-bold text-white">
                     D
                   </span>
                   <div>
@@ -165,15 +155,15 @@ export function MobileAppHeader() {
                   type="button"
                   onClick={() => setShowInstallSheet(false)}
                   aria-label="Close install sheet"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-400/20 text-ink-muted"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-hairline)] text-ink-muted"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="mt-5 space-y-2.5 rounded-2xl border border-slate-400/20 bg-white/40 p-4 text-xs text-ink-secondary dark:border-white/10 dark:bg-white/5">
+              <div className="mt-5 space-y-2.5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)]/60 p-4 text-xs text-ink-secondary">
                 <p className="flex items-center gap-2">
-                  <Share className="h-4 w-4 shrink-0 text-sky-500" />
+                  <Share className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" />
                   <span>
                     <strong>iOS Safari:</strong> Tap <strong>Share</strong> →{" "}
                     <strong>Add to Home Screen</strong>.

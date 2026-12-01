@@ -101,14 +101,14 @@ export function FloatingDock() {
 
   return (
     <>
-      {/* Desktop Floating Liquid Glass Dock */}
+      {/* Desktop Floating Dock */}
       <div className="pointer-events-none fixed inset-x-0 bottom-5 z-50 hidden justify-center px-4 md:flex">
         <motion.nav
           initial={{ y: 40, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           aria-label="Primary Portfolio Navigation"
-          className="liquid-glass-pill pointer-events-auto flex items-center gap-1.5 rounded-full px-3 py-2"
+          className="liquid-glass-pill pointer-events-auto flex items-center gap-1 rounded-full px-2.5 py-2 shadow-xl"
         >
           {navItems.map(({ href, label, icon: Icon }) => {
             const isActive =
@@ -137,12 +137,12 @@ export function FloatingDock() {
                   />
                 )}
                 <motion.span
-                  animate={{ scale: isHovered ? 1.15 : 1 }}
+                  animate={{ scale: isHovered ? 1.1 : 1 }}
                   transition={{ type: "spring", stiffness: 450, damping: 25 }}
                   className="relative z-10 flex items-center gap-1.5"
                 >
-                  <Icon className="h-4 w-4 shrink-0" />
-                  <span className="hidden text-xs font-medium tracking-tight lg:inline">
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  <span className="hidden text-xs font-semibold tracking-tight lg:inline">
                     {label}
                   </span>
                 </motion.span>
@@ -150,20 +150,20 @@ export function FloatingDock() {
             );
           })}
 
-          <div className="mx-1 h-5 w-px bg-slate-400/25 dark:bg-white/15" />
+          <div className="mx-1 h-4 w-px bg-[var(--border-hairline)]" />
 
           <button
             ref={toggleRef}
             type="button"
             onClick={handleThemeToggle}
             aria-label="Toggle dark and light theme"
-            className="relative flex h-10 w-10 items-center justify-center rounded-full text-ink transition-transform hover:scale-105 active:scale-95"
+            className="relative flex h-9 w-9 items-center justify-center rounded-full text-ink transition-transform hover:scale-105 active:scale-95"
           >
             {mounted ? (
               resolvedTheme === "dark" ? (
-                <Sun className="h-4 w-4 text-amber-300" />
+                <Sun className="h-4 w-4 text-amber-400" />
               ) : (
-                <Moon className="h-4 w-4 text-indigo-600" />
+                <Moon className="h-4 w-4 text-ink" />
               )
             ) : (
               <Sun className="h-4 w-4 opacity-50" />
@@ -175,7 +175,7 @@ export function FloatingDock() {
       {/* Mobile Native PWA Bottom Tab Bar */}
       <nav
         aria-label="Mobile PWA Navigation"
-        className="pwa-safe-bottom fixed inset-x-0 bottom-0 z-50 border-t border-slate-400/20 bg-white/80 backdrop-blur-2xl md:hidden dark:border-white/10 dark:bg-[#05070c]/85"
+        className="pwa-safe-bottom fixed inset-x-0 bottom-0 z-50 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] backdrop-blur-2xl md:hidden"
       >
         <div className="grid h-16 grid-cols-5 items-center px-2">
           {mobilePrimaryItems.map(({ href, short, icon: Icon }) => {
@@ -189,39 +189,36 @@ export function FloatingDock() {
                 onClick={() => setDrawerOpen(false)}
                 className={cn(
                   "relative flex flex-col items-center justify-center gap-1 py-1.5 transition-transform active:scale-90",
-                  isActive
-                    ? "text-sky-600 dark:text-sky-300"
-                    : "text-ink-muted"
+                  isActive ? "text-[var(--accent-primary)]" : "text-ink-muted"
                 )}
               >
                 {isActive && (
                   <motion.span
                     layoutId="mobile-tab-indicator"
-                    className="absolute top-0 h-0.5 w-8 rounded-full bg-sky-500 dark:bg-sky-300"
+                    className="absolute top-0 h-0.5 w-8 rounded-full bg-[var(--accent-primary)]"
                   />
                 )}
                 <Icon className="h-5 w-5" />
-                <span className="text-[10px] font-medium">{short}</span>
+                <span className="text-[10px] font-semibold">{short}</span>
               </Link>
             );
           })}
 
-          {/* More Apps / Pages Drawer Trigger */}
           <button
             type="button"
             onClick={() => setDrawerOpen((prev) => !prev)}
             className={cn(
               "relative flex flex-col items-center justify-center gap-1 py-1.5 transition-transform active:scale-90",
               drawerOpen || isDrawerRouteActive
-                ? "text-sky-600 dark:text-sky-300"
+                ? "text-[var(--accent-primary)]"
                 : "text-ink-muted"
             )}
           >
             {isDrawerRouteActive && !drawerOpen && (
-              <span className="absolute top-0 h-0.5 w-8 rounded-full bg-sky-500 dark:bg-sky-300" />
+              <span className="absolute top-0 h-0.5 w-8 rounded-full bg-[var(--accent-primary)]" />
             )}
             <LayoutGrid className="h-5 w-5" />
-            <span className="text-[10px] font-medium">More</span>
+            <span className="text-[10px] font-semibold">More</span>
           </button>
         </div>
       </nav>
@@ -234,7 +231,7 @@ export function FloatingDock() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setDrawerOpen(false)}
-            className="fixed inset-0 z-40 flex items-end bg-slate-950/55 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-40 flex items-end bg-black/50 backdrop-blur-sm md:hidden"
           >
             <motion.div
               initial={{ y: "100%" }}
@@ -242,18 +239,18 @@ export function FloatingDock() {
               exit={{ y: "100%" }}
               transition={{ type: "spring", stiffness: 360, damping: 32 }}
               onClick={(e) => e.stopPropagation()}
-              className="liquid-glass w-full rounded-t-3xl px-5 pt-4 pb-24"
+              className="atelier-surface w-full rounded-t-3xl px-5 pt-4 pb-24"
             >
-              <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-slate-400/40" />
+              <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-[var(--border-strong)]" />
               <div className="mb-4 flex items-center justify-between">
                 <span className="font-mono text-xs font-semibold tracking-wider text-ink-muted uppercase">
-                  More Spaces
+                  All Pages
                 </span>
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Close drawer"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-400/20 text-ink-muted"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-hairline)] text-ink-muted"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -270,8 +267,8 @@ export function FloatingDock() {
                       className={cn(
                         "flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition-transform active:scale-95",
                         isActive
-                          ? "border-sky-500/40 bg-sky-500/15 text-sky-600 dark:text-sky-300"
-                          : "border-slate-400/20 bg-white/40 text-ink dark:border-white/10 dark:bg-white/5"
+                          ? "border-[var(--accent-primary)] bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]"
+                          : "border-[var(--border-hairline)] bg-[var(--bg-elevated)]/60 text-ink"
                       )}
                     >
                       <Icon className="h-5 w-5" />
