@@ -18,8 +18,7 @@ import {
   Wind,
   Workflow,
 } from "lucide-react";
-import { portfolioData, type TechCategory } from "@/data/portfolio";
-import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
+import { portfolioData, type TechCategory, type TechItem } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/utils";
 
@@ -35,38 +34,29 @@ const categoryVisual: Record<
   TechCategory,
   {
     icon: typeof Atom;
-    badgeClass: string;
-    barClass: string;
-    glow: "cyan" | "indigo" | "emerald" | "amber";
+    stroke: string;
+    text: string;
   }
 > = {
   Frontend: {
     icon: Sparkles,
-    badgeClass:
-      "bg-sky-500/15 text-sky-600 ring-sky-500/30 dark:text-sky-300 dark:ring-sky-400/30",
-    barClass: "from-sky-400 to-cyan-500",
-    glow: "cyan",
+    stroke: "#38bdf8",
+    text: "text-sky-600 dark:text-sky-300",
   },
   Backend: {
     icon: Server,
-    badgeClass:
-      "bg-indigo-500/15 text-indigo-600 ring-indigo-500/30 dark:text-indigo-300 dark:ring-indigo-400/30",
-    barClass: "from-indigo-400 to-violet-500",
-    glow: "indigo",
+    stroke: "#818cf8",
+    text: "text-indigo-600 dark:text-indigo-300",
   },
   "Mobile & Apps": {
     icon: Smartphone,
-    badgeClass:
-      "bg-emerald-500/15 text-emerald-600 ring-emerald-500/30 dark:text-emerald-300 dark:ring-emerald-400/30",
-    barClass: "from-emerald-400 to-teal-500",
-    glow: "emerald",
+    stroke: "#34d399",
+    text: "text-emerald-600 dark:text-emerald-300",
   },
   "Cloud & AI": {
     icon: Cloud,
-    badgeClass:
-      "bg-amber-500/15 text-amber-600 ring-amber-500/30 dark:text-amber-300 dark:ring-amber-400/30",
-    barClass: "from-amber-400 to-orange-500",
-    glow: "amber",
+    stroke: "#fbbf24",
+    text: "text-amber-600 dark:text-amber-300",
   },
 };
 
@@ -78,7 +68,11 @@ function getTechIcon(name: string, category: TechCategory) {
   if (lower.includes("tailwind")) return Wind;
   if (lower.includes("gsap") || lower.includes("motion")) return Flame;
   if (lower.includes("webgl")) return Box;
-  if (lower.includes("postgres") || lower.includes("prisma") || lower.includes("redis"))
+  if (
+    lower.includes("postgres") ||
+    lower.includes("prisma") ||
+    lower.includes("redis")
+  )
     return Database;
   if (lower.includes("docker")) return Blocks;
   if (lower.includes("actions")) return Workflow;
@@ -93,17 +87,22 @@ function getMasteryPercent(experience: string, highlight?: boolean) {
 }
 
 export function TechStackSection() {
-  const [selected, setSelected] = useState<"All" | TechCategory>("All");
   const { techStack } = portfolioData;
+  const [selected, setSelected] = useState<"All" | TechCategory>("All");
+  const [focusedTech, setFocusedTech] = useState<TechItem>(techStack[0]);
 
   const filtered =
     selected === "All"
       ? techStack
       : techStack.filter((item) => item.category === selected);
 
-  const coreStack = techStack.filter((t) => t.highlight);
   const rowA = techStack.slice(0, Math.ceil(techStack.length / 2));
   const rowB = techStack.slice(Math.ceil(techStack.length / 2));
+
+  const focusedMastery = getMasteryPercent(
+    focusedTech.experience,
+    focusedTech.highlight
+  );
 
   return (
     <section id="tech-stack" className="relative py-16 sm:py-24">
@@ -111,53 +110,35 @@ export function TechStackSection() {
         <SectionHeading
           eyebrow="Tech Stacks"
           title="Tools & technologies I build with."
-          description="A curated engineering & motion toolkit — from 60fps WebGL & GSAP choreography to type-safe backends and native-feeling apps."
+          description="Hover or tap any capsule to inspect proficiency, category, and production mileage."
         />
 
-        {/* Core Daily Drivers Showcase */}
-        <LiquidGlassCard glowColor="cyan" className="mb-10 p-5 sm:p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-xs font-semibold tracking-wider text-sky-600 uppercase dark:text-sky-300">
-              Daily Drivers · Core Stack
+        {/* Interactive Spotlight Strip (Replaces generic top box) */}
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-y border-slate-400/20 py-4">
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-xs text-ink-muted uppercase">
+              Inspecting
             </span>
-            <span className="font-mono text-xs text-ink-muted">
-              {coreStack.length} primary technologies
+            <span className="font-display text-lg font-bold text-ink">
+              {focusedTech.name}
+            </span>
+            <span className="rounded-full border border-slate-400/20 px-2.5 py-0.5 font-mono text-xs text-ink-secondary dark:border-white/10">
+              {focusedTech.category}
             </span>
           </div>
-          <div className="flex flex-wrap gap-2.5">
-            {coreStack.map((tech) => {
-              const Icon = getTechIcon(tech.name, tech.category);
-              const style = categoryVisual[tech.category];
-              return (
-                <motion.div
-                  key={`core-${tech.name}`}
-                  whileHover={{ y: -2, scale: 1.03 }}
-                  className="liquid-glass-pill flex items-center gap-2.5 rounded-2xl px-3.5 py-2"
-                >
-                  <span
-                    className={cn(
-                      "flex h-7 w-7 items-center justify-center rounded-xl ring-1",
-                      style.badgeClass
-                    )}
-                  >
-                    <Icon className="h-3.5 w-3.5" />
-                  </span>
-                  <div>
-                    <p className="font-display text-xs font-bold text-ink sm:text-sm">
-                      {tech.name}
-                    </p>
-                    <p className="font-mono text-[10px] text-ink-muted">
-                      {tech.experience}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
+          <div className="flex items-center gap-4 font-mono text-xs">
+            <span className="text-ink-secondary">
+              Experience:{" "}
+              <strong className="text-ink">{focusedTech.experience}</strong>
+            </span>
+            <span className="text-sky-600 dark:text-sky-300">
+              Mastery: <strong>{focusedMastery}%</strong>
+            </span>
           </div>
-        </LiquidGlassCard>
+        </div>
 
         {/* Dual-direction Velocity Marquee */}
-        <div className="marquee-container relative mb-10 overflow-hidden rounded-3xl py-2 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+        <div className="marquee-container relative mb-10 overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
           <div className="animate-marquee-left flex w-max gap-3">
             {[...rowA, ...rowA].map((tech, idx) => (
               <div
@@ -211,83 +192,74 @@ export function TechStackSection() {
           })}
         </div>
 
-        {/* Designer-Grade Interactive Tech Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
-        >
+        {/* Sculpted Capsule Matrix with Radial SVG Rings */}
+        <motion.div layout className="flex flex-wrap gap-3.5">
           <AnimatePresence mode="popLayout">
             {filtered.map((tech) => {
               const style = categoryVisual[tech.category];
               const Icon = getTechIcon(tech.name, tech.category);
               const mastery = getMasteryPercent(tech.experience, tech.highlight);
+              const circumference = 2 * Math.PI * 16;
+              const offset = circumference - (mastery / 100) * circumference;
+              const isFocused = focusedTech.name === tech.name;
 
               return (
-                <motion.div
+                <motion.button
                   key={tech.name}
+                  type="button"
                   layout
-                  initial={{ opacity: 0, scale: 0.94 }}
+                  onMouseEnter={() => setFocusedTech(tech)}
+                  onClick={() => setFocusedTech(tech)}
+                  initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ duration: 0.25 }}
-                  whileHover={{ y: -4 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  whileHover={{ y: -3, scale: 1.03 }}
+                  transition={{ duration: 0.22 }}
+                  className={cn(
+                    "liquid-glass-pill flex items-center gap-3 rounded-full py-2 pr-5 pl-2.5 text-left transition-all",
+                    isFocused &&
+                      "ring-2 ring-sky-500/50 dark:ring-sky-400/50"
+                  )}
                 >
-                  <LiquidGlassCard
-                    tilt
-                    glowColor={style.glow}
-                    className="h-full p-5"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={cn(
-                            "flex h-11 w-11 items-center justify-center rounded-2xl ring-1",
-                            style.badgeClass
-                          )}
-                        >
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <div>
-                          <p className="font-display text-base font-bold text-ink">
-                            {tech.name}
-                          </p>
-                          <p className="font-mono text-[11px] text-ink-muted">
-                            {tech.category}
-                          </p>
-                        </div>
-                      </div>
+                  {/* Circular Radial Progress + Icon */}
+                  <div className="relative flex h-10 w-10 shrink-0 items-center justify-center">
+                    <svg
+                      className="h-10 w-10 -rotate-90"
+                      viewBox="0 0 40 40"
+                    >
+                      <circle
+                        cx="20"
+                        cy="20"
+                        r="16"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        className="text-slate-400/20 dark:text-white/10"
+                      />
+                      <circle
+                        cx="20"
+                        cy="20"
+                        r="16"
+                        fill="none"
+                        stroke={style.stroke}
+                        strokeWidth="2.5"
+                        strokeDasharray={circumference}
+                        strokeDashoffset={offset}
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    <Icon className={cn("absolute h-4 w-4", style.text)} />
+                  </div>
 
-                      <span className="rounded-full border border-slate-400/20 px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink-secondary dark:border-white/10">
-                        {tech.experience}
-                      </span>
-                    </div>
-
-                    {/* Mastery Bar */}
-                    <div className="mt-5">
-                      <div className="mb-1.5 flex items-center justify-between font-mono text-[11px]">
-                        <span className="text-ink-muted">
-                          {tech.highlight ? "Core Architecture" : "Production Ready"}
-                        </span>
-                        <span className="text-ink-secondary">{mastery}%</span>
-                      </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-400/20 dark:bg-white/10">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${mastery}%` }}
-                          viewport={{ once: true }}
-                          transition={{
-                            duration: 0.75,
-                            ease: [0.22, 1, 0.36, 1],
-                          }}
-                          className={cn(
-                            "h-full rounded-full bg-gradient-to-r",
-                            style.barClass
-                          )}
-                        />
-                      </div>
-                    </div>
-                  </LiquidGlassCard>
-                </motion.div>
+                  <div>
+                    <p className="font-display text-sm font-bold text-ink">
+                      {tech.name}
+                    </p>
+                    <p className="font-mono text-[11px] text-ink-muted">
+                      {tech.experience} · {mastery}%
+                    </p>
+                  </div>
+                </motion.button>
               );
             })}
           </AnimatePresence>
