@@ -111,10 +111,11 @@ export function LiquidCanvas() {
 
     let renderer: Renderer;
     try {
+      const isMobile = window.innerWidth < 768;
       renderer = new Renderer({
         alpha: false,
         antialias: false,
-        dpr: Math.min(window.devicePixelRatio || 1, 1.5),
+        dpr: isMobile ? 0.75 : Math.min(window.devicePixelRatio || 1, 1.5),
       });
     } catch {
       return;
