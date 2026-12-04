@@ -5,10 +5,9 @@ import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Layers, MapPin, Palette, Sparkles } from "lucide-react";
+import { ArrowUpRight, Code2, MapPin, TrendingUp } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
-import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
-import { Hero3DCharacter } from "@/components/ui/Hero3DCharacter";
+import { Hero3DDeveloper } from "@/components/ui/Hero3DDeveloper";
 
 gsap.registerPlugin(useGSAP);
 
@@ -47,11 +46,11 @@ export function HeroSection() {
     <section
       id="who-i-am"
       ref={containerRef}
-      className="relative flex min-h-[84vh] items-center pt-10 pb-14 sm:pt-16"
+      className="relative flex min-h-[82vh] items-center pt-10 pb-14 sm:pt-16"
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12">
-          {/* Left: Identity & Narrative */}
+          {/* Left: Full-Stack Developer & Digital Marketer Identity */}
           <div className="lg:col-span-6">
             <div className="hero-stagger mb-6 flex flex-wrap items-center gap-3">
               <span className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-ink">
@@ -67,7 +66,7 @@ export function HeroSection() {
               </span>
             </div>
 
-            <h1 className="hero-stagger font-display text-5xl font-extrabold tracking-[-0.035em] text-ink sm:text-7xl lg:text-[5.25rem] lg:leading-[0.98]">
+            <h1 className="hero-stagger font-display text-5xl font-extrabold tracking-[-0.035em] text-ink sm:text-7xl lg:text-[5rem] lg:leading-[1.0]">
               Hi, I&apos;m{" "}
               <span className="text-sky-600 dark:text-sky-300">
                 {profile.name}
@@ -83,7 +82,7 @@ export function HeroSection() {
                   initial={{ y: 22, opacity: 0, filter: "blur(6px)" }}
                   animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
                   exit={{ y: -22, opacity: 0, filter: "blur(6px)" }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
                   className="font-display text-xl font-semibold text-ink-secondary sm:text-2xl"
                 >
                   {profile.roles[roleIndex]}
@@ -95,12 +94,24 @@ export function HeroSection() {
               {profile.bio}
             </p>
 
+            {/* Quick Proof Pills */}
+            <div className="hero-stagger mt-6 flex flex-wrap gap-2.5">
+              <span className="liquid-glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs text-ink-secondary">
+                <Code2 className="h-3.5 w-3.5 text-sky-500 dark:text-sky-300" />
+                React · Next.js · Flutter · Node.js
+              </span>
+              <span className="liquid-glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs text-ink-secondary">
+                <TrendingUp className="h-3.5 w-3.5 text-emerald-500 dark:text-emerald-300" />
+                Technical SEO · Meta &amp; Google Ads
+              </span>
+            </div>
+
             <div className="hero-stagger mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/portfolio"
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-transform hover:scale-[1.03] active:scale-[0.98]"
               >
-                Explore Case Studies
+                View My Work
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
 
@@ -108,102 +119,53 @@ export function HeroSection() {
                 href="/contact"
                 className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.03] active:scale-[0.98]"
               >
-                <Sparkles className="h-4 w-4 text-sky-500 dark:text-sky-300" />
-                Let&apos;s Collaborate
+                Hire / Contact Me
               </Link>
             </div>
           </div>
 
-          {/* Right: 3D Character + Floating Animated Liquid Glass Boxes */}
+          {/* Right: Real-Time 3D Animated Developer Avatar with Gestures */}
           <div className="hero-stagger relative lg:col-span-6">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-6 rounded-full bg-gradient-to-tr from-sky-500/25 via-indigo-500/20 to-emerald-400/20 blur-3xl"
+              className="pointer-events-none absolute -inset-4 rounded-full bg-gradient-to-tr from-sky-500/25 via-indigo-500/20 to-emerald-400/20 blur-3xl"
             />
 
-            {/* Floating Liquid Glass Box 1 */}
+            {/* Floating Pill 1 */}
             <motion.div
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: [0, -7, 0] }}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: [0, -6, 0] }}
               transition={{
-                opacity: { duration: 0.6, delay: 0.2 },
-                y: { duration: 4.4, repeat: Infinity, ease: "easeInOut" },
+                opacity: { duration: 0.5, delay: 0.25 },
+                y: { duration: 4.5, repeat: Infinity, ease: "easeInOut" },
               }}
-              className="liquid-glass-pill absolute top-2 left-0 z-20 hidden rounded-2xl px-3.5 py-2.5 sm:block"
+              className="liquid-glass-pill absolute -top-2 left-2 z-20 hidden rounded-2xl px-3.5 py-2 sm:block"
             >
-              <div className="flex items-center gap-2 text-[11px] font-medium text-ink">
-                <Palette className="h-3.5 w-3.5 text-sky-500 dark:text-sky-300" />
-                <span className="font-mono">Liquid Glass</span>
-              </div>
-              <div className="mt-1.5 flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-full bg-sky-400 ring-1 ring-white/40" />
-                <span className="h-3 w-3 rounded-full bg-indigo-500 ring-1 ring-white/40" />
-                <span className="h-3 w-3 rounded-full bg-emerald-400 ring-1 ring-white/40" />
-                <span className="ml-1 font-mono text-[10px] text-ink-muted">
-                  60fps
-                </span>
+              <div className="flex items-center gap-2 font-mono text-[11px] font-semibold text-ink">
+                <Code2 className="h-3.5 w-3.5 text-sky-500 dark:text-sky-300" />
+                <span>Full-Stack &amp; Flutter</span>
               </div>
             </motion.div>
 
-            {/* Floating Liquid Glass Box 2 */}
+            {/* Floating Pill 2 */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: [0, 7, 0] }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: [0, 6, 0] }}
               transition={{
-                opacity: { duration: 0.6, delay: 0.3 },
-                y: { duration: 5.0, repeat: Infinity, ease: "easeInOut" },
+                opacity: { duration: 0.5, delay: 0.35 },
+                y: { duration: 5.2, repeat: Infinity, ease: "easeInOut" },
               }}
-              className="liquid-glass-pill absolute top-6 right-0 z-20 hidden rounded-2xl px-3.5 py-2.5 sm:block"
+              className="liquid-glass-pill absolute top-8 right-0 z-20 hidden rounded-2xl px-3.5 py-2 sm:block"
             >
-              <div className="flex items-center gap-2 font-mono text-[11px] text-ink">
-                <Layers className="h-3.5 w-3.5 text-indigo-500 dark:text-indigo-300" />
-                <span>3D · Interactive</span>
+              <div className="flex items-center gap-2 font-mono text-[11px] font-semibold text-ink">
+                <TrendingUp className="h-3.5 w-3.5 text-emerald-500 dark:text-emerald-300" />
+                <span>SEO &amp; Growth</span>
               </div>
-              <p className="mt-1 font-mono text-[10px] text-ink-muted">
-                Move cursor or click avatar
-              </p>
             </motion.div>
 
             <div className="relative z-10">
-              <Hero3DCharacter />
+              <Hero3DDeveloper />
             </div>
-
-            <LiquidGlassCard tilt glowColor="cyan" className="relative z-20 -mt-3 p-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-rose-400/85" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/85" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/85" />
-                  <span className="ml-1 font-mono text-xs text-ink-muted">
-                    studio.spec.ts
-                  </span>
-                </div>
-                <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-sky-700 dark:text-sky-300">
-                  Designer × Engineer
-                </span>
-              </div>
-
-              <div className="mt-4 grid grid-cols-3 gap-3 border-t border-[var(--border-hairline)] pt-4 tabular-nums">
-                <div>
-                  <p className="font-display text-xl font-bold text-ink sm:text-2xl">
-                    4+
-                  </p>
-                  <p className="text-[11px] text-ink-muted">Years Crafting</p>
-                </div>
-                <div>
-                  <p className="font-display text-xl font-bold text-ink sm:text-2xl">
-                    15+
-                  </p>
-                  <p className="text-[11px] text-ink-muted">Shipped Apps</p>
-                </div>
-                <div>
-                  <p className="font-display text-xl font-bold text-ink sm:text-2xl">
-                    99
-                  </p>
-                  <p className="text-[11px] text-ink-muted">Lighthouse Avg</p>
-                </div>
-              </div>
-            </LiquidGlassCard>
           </div>
         </div>
       </div>

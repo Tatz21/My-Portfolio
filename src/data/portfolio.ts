@@ -1,4 +1,12 @@
-export type TechCategory = "Frontend" | "Backend" | "Mobile & Apps" | "Cloud & AI";
+export type TechCategory =
+  | "Mobile App Development"
+  | "Frontend Development"
+  | "Backend Development"
+  | "Databases & Storage"
+  | "Cloud & Backend Services"
+  | "Dev Tools & VCS"
+  | "E-commerce & CMS"
+  | "SEO & Digital Marketing";
 
 export interface TechItem {
   name: string;
@@ -83,24 +91,27 @@ export interface SideGigOrHobby {
 export const portfolioData = {
   profile: {
     name: "Debdip",
-    handle: "@debdip.dev",
-    location: "India · Remote Worldwide",
-    availability: "Available for select projects & full-time roles",
+    handle: "@tatz_p",
+    location: "Kolkata, India · Remote Worldwide",
+    availability: "Available for freelance & full-time roles",
     roles: [
-      "Full-Stack Engineer",
-      "Motion & UI Architect",
-      "Cross-Platform App Builder",
-      "Creative Technologist",
+      "Full-Stack Developer",
+      "Flutter & Android App Developer",
+      "Digital Marketer & SEO Specialist",
+      "E-commerce & Web Builder",
     ],
-    headline: "Crafting liquid-smooth digital products & kinetic interfaces.",
-    bio: "I'm Debdip — a product-minded software engineer obsessed with the intersection of resilient backend architecture, 60fps micro-interactions, and tactile Liquid Glass interfaces. I turn complex ideas into fast, memorable web and mobile experiences.",
-    email: "hello@debdip.dev",
+    headline: "Building scalable apps, fast websites, and measurable digital growth.",
+    bio: "I'm Debdip, a Full-Stack Developer and Digital Marketer from Kolkata. I build end-to-end web and mobile applications with React, Next.js, Node.js, and Flutter, and help businesses grow with technical SEO, high-converting funnels, and data-driven campaigns.",
+    email: "mondaldebdip1999@gmail.com",
     resumeUrl: "#contact",
     socials: [
-      { name: "GitHub", handle: "github.com/debdip", url: "https://github.com" },
-      { name: "LinkedIn", handle: "in/debdip", url: "https://linkedin.com" },
-      { name: "X / Twitter", handle: "@debdip_dev", url: "https://x.com" },
-      { name: "Dribbble", handle: "dribbble.com/debdip", url: "https://dribbble.com" },
+      { name: "GitHub", handle: "github.com/Tatz21", url: "https://github.com/Tatz21" },
+      {
+        name: "LinkedIn",
+        handle: "in/debdip-m",
+        url: "https://www.linkedin.com/in/debdip-m-6b9837129/",
+      },
+      { name: "X / Twitter", handle: "@tatz_p", url: "https://x.com/tatz_p" },
     ],
   },
 
@@ -120,18 +131,18 @@ export const portfolioData = {
       title: "App Development",
       subtitle: "Mobile & Desktop",
       description:
-        "Cross-platform mobile apps with React Native and Expo alongside fast desktop utilities designed for smooth gestures, offline reliability, and native feel.",
-      tags: ["React Native", "Expo", "Electron", "Offline-First"],
+        "Cross-platform mobile and Android apps built with Flutter, Dart, Firebase, and REST APIs for smooth gestures, offline reliability, and native feel.",
+      tags: ["Flutter", "Dart", "Android", "Firebase"],
       accent: "emerald",
       span: "normal",
     },
     {
       id: "web-dev",
       title: "Web Development",
-      subtitle: "Interactive & Kinetic UI",
+      subtitle: "Modern Web & E-commerce",
       description:
-        "High-craft websites and web apps powered by modern React, GSAP, Motion, and 3D WebGL visuals that load fast and feel memorable on every screen.",
-      tags: ["React 19", "Tailwind CSS", "GSAP", "Three.js"],
+        "Fast, responsive websites, web apps, and e-commerce storefronts built with React, Next.js, Vue.js, WordPress, and Shopify.",
+      tags: ["React / Next.js", "Vue.js", "Shopify", "WordPress"],
       accent: "indigo",
       span: "normal",
     },
@@ -158,53 +169,94 @@ export const portfolioData = {
   ] as ServiceItem[],
 
   techStack: [
-    { name: "Next.js 16", category: "Frontend", experience: "4+ yrs", highlight: true },
-    { name: "React 19", category: "Frontend", experience: "4+ yrs", highlight: true },
-    { name: "TypeScript", category: "Frontend", experience: "4+ yrs", highlight: true },
-    { name: "Tailwind CSS", category: "Frontend", experience: "4+ yrs" },
-    { name: "GSAP & ScrollTrigger", category: "Frontend", experience: "3+ yrs", highlight: true },
-    { name: "Motion / Framer", category: "Frontend", experience: "3+ yrs" },
-    { name: "WebGL / OGL", category: "Frontend", experience: "2+ yrs" },
-    { name: "Node.js", category: "Backend", experience: "4+ yrs", highlight: true },
-    { name: "PostgreSQL", category: "Backend", experience: "3+ yrs" },
-    { name: "Prisma / Drizzle", category: "Backend", experience: "3+ yrs" },
-    { name: "Redis", category: "Backend", experience: "2+ yrs" },
-    { name: "GraphQL & REST", category: "Backend", experience: "3+ yrs" },
-    { name: "Python / FastAPI", category: "Backend", experience: "2+ yrs" },
-    { name: "React Native", category: "Mobile & Apps", experience: "3+ yrs", highlight: true },
-    { name: "Expo", category: "Mobile & Apps", experience: "3+ yrs" },
-    { name: "Electron", category: "Mobile & Apps", experience: "2+ yrs" },
-    { name: "PWA / Offline-First", category: "Mobile & Apps", experience: "3+ yrs" },
-    { name: "Docker", category: "Cloud & AI", experience: "3+ yrs" },
-    { name: "Vercel & AWS", category: "Cloud & AI", experience: "3+ yrs" },
-    { name: "OpenAI / Gemini SDK", category: "Cloud & AI", experience: "2+ yrs", highlight: true },
-    { name: "GitHub Actions", category: "Cloud & AI", experience: "3+ yrs" },
+    // 1. Mobile App Development
+    { name: "Flutter", category: "Mobile App Development", experience: "Core", highlight: true },
+    { name: "Dart", category: "Mobile App Development", experience: "Core", highlight: true },
+    { name: "Android Development", category: "Mobile App Development", experience: "Production" },
+    { name: "Firebase Integration", category: "Mobile App Development", experience: "Production" },
+    { name: "REST API Integration", category: "Mobile App Development", experience: "Production" },
+
+    // 2. Frontend Development
+    { name: "React.js", category: "Frontend Development", experience: "Core", highlight: true },
+    { name: "Next.js", category: "Frontend Development", experience: "Core", highlight: true },
+    { name: "Vue.js", category: "Frontend Development", experience: "Production" },
+    { name: "JavaScript", category: "Frontend Development", experience: "Core", highlight: true },
+    { name: "TypeScript", category: "Frontend Development", experience: "Core", highlight: true },
+    { name: "HTML5", category: "Frontend Development", experience: "Core" },
+    { name: "CSS3", category: "Frontend Development", experience: "Core" },
+    { name: "Tailwind CSS", category: "Frontend Development", experience: "Core", highlight: true },
+    { name: "Responsive UI/UX Development", category: "Frontend Development", experience: "Core" },
+
+    // 3. Backend Development
+    { name: "Node.js", category: "Backend Development", experience: "Core", highlight: true },
+    { name: "Express.js", category: "Backend Development", experience: "Core" },
+    { name: "REST APIs", category: "Backend Development", experience: "Core" },
+    { name: "Firebase", category: "Backend Development", experience: "Production" },
+    { name: "Cloud Functions", category: "Backend Development", experience: "Production" },
+    { name: "Authentication & Authorization", category: "Backend Development", experience: "Core" },
+    { name: "Server-side Development", category: "Backend Development", experience: "Core" },
+
+    // 4. Databases & Storage
+    { name: "MongoDB", category: "Databases & Storage", experience: "Core", highlight: true },
+    { name: "Firebase Firestore", category: "Databases & Storage", experience: "Core" },
+    { name: "Firebase Realtime Database", category: "Databases & Storage", experience: "Production" },
+    { name: "MySQL", category: "Databases & Storage", experience: "Production" },
+    { name: "Cloud Storage", category: "Databases & Storage", experience: "Production" },
+
+    // 5. Cloud & Backend Services
+    { name: "Firebase", category: "Cloud & Backend Services", experience: "Core", highlight: true },
+    { name: "Google Cloud", category: "Cloud & Backend Services", experience: "Production" },
+    { name: "Vercel", category: "Cloud & Backend Services", experience: "Core" },
+    { name: "Netlify", category: "Cloud & Backend Services", experience: "Production" },
+    { name: "Cloudinary", category: "Cloud & Backend Services", experience: "Production" },
+
+    // 6. Development Tools & Version Control
+    { name: "Git", category: "Dev Tools & VCS", experience: "Core" },
+    { name: "GitHub", category: "Dev Tools & VCS", experience: "Core" },
+    { name: "VS Code", category: "Dev Tools & VCS", experience: "Daily" },
+    { name: "Postman", category: "Dev Tools & VCS", experience: "Daily" },
+    { name: "npm", category: "Dev Tools & VCS", experience: "Daily" },
+    { name: "Docker", category: "Dev Tools & VCS", experience: "Production", highlight: true },
+
+    // 7. E-commerce & CMS
+    { name: "WordPress", category: "E-commerce & CMS", experience: "Production", highlight: true },
+    { name: "Shopify", category: "E-commerce & CMS", experience: "Production", highlight: true },
+    { name: "WooCommerce", category: "E-commerce & CMS", experience: "Production" },
+
+    // 8. SEO & Digital Marketing
+    { name: "Technical SEO", category: "SEO & Digital Marketing", experience: "Core", highlight: true },
+    { name: "On-Page & Off-Page SEO", category: "SEO & Digital Marketing", experience: "Production" },
+    { name: "Schema.org & Core Web Vitals", category: "SEO & Digital Marketing", experience: "Production" },
+    { name: "Google Search Console & GA4", category: "SEO & Digital Marketing", experience: "Core" },
+    { name: "Meta & Google Ads", category: "SEO & Digital Marketing", experience: "Production" },
+    { name: "Conversion Rate Optimization", category: "SEO & Digital Marketing", experience: "Production" },
+    { name: "Social Media & Content Strategy", category: "SEO & Digital Marketing", experience: "Production" },
   ] as TechItem[],
 
   education: [
     {
       id: "btech",
-      degree: "B.Tech in Computer Science & Engineering",
-      institution: "Institute of Engineering & Technology",
-      period: "2020 — 2024",
-      location: "India",
-      gpaOrHonors: "First Class with Distinction · 9.1 CGPA",
+      degree: "B.Tech in Computer Science and Engineering",
+      institution: "Techno India University",
+      period: "2018 - 2022",
+      location: "West Bengal, India",
+      gpaOrHonors: "8.5 CGPA",
       highlights: [
-        "Led the Developer Student Club & organized annual 48-hour full-stack hackathons.",
-        "Capstone research on real-time collaborative CRDT editors & WebAssembly performance.",
-        "Published open-source UI primitives used by student developer teams.",
+        "Focused on full-stack web engineering, mobile app development, data structures, and database systems.",
+        "Built and shipped real-world web and Android/Flutter projects alongside coursework.",
+        "Collaborated on team software projects, API integrations, and cloud deployments.",
       ],
     },
     {
       id: "hs",
-      degree: "Higher Secondary (Science & Mathematics)",
-      institution: "St. Xavier's Senior Secondary School",
-      period: "2018 — 2020",
-      location: "India",
-      gpaOrHonors: "95.4% Aggregate · Computer Science Topper",
+      degree: "Higher Secondary (Science & Computer Science)",
+      institution: "Tehatta High School",
+      period: "2016 - 2018",
+      location: "West Bengal, India",
+      gpaOrHonors: "7.9 CGPA",
       highlights: [
-        "Built first web applications and automated Python scripts for school competitions.",
-        "Winner of inter-school algorithmic problem-solving & UI design challenge.",
+        "Completed Higher Secondary education with a strong foundation in Mathematics and Science.",
+        "Started building early web pages and programming fundamentals.",
       ],
     },
   ] as EducationItem[],
@@ -423,41 +475,50 @@ export const portfolioData = {
 
   sideGigsAndHobbies: [
     {
-      id: "gig-1",
-      title: "Weekend Micro-SaaS & UI Kits",
+      id: "thetimeliners",
+      title: "Thetimeliners Kolkata",
       kind: "Side Gig",
       description:
-        "Building niche developer tools, Notion/Figma utilities, and Liquid Glass component packs for indie makers.",
-      metricOrTag: "4+ Shipped",
-      link: "https://github.com",
+        "Video editing studio crafting high-retention cuts, color grading, motion graphics, and commercial reels.",
+      metricOrTag: "Video Editing Studio",
       accent: "cyan",
     },
     {
-      id: "gig-2",
-      title: "Freelance Motion Consulting",
+      id: "lumina-studio",
+      title: "Lumina Studio",
       kind: "Side Gig",
       description:
-        "Helping early-stage startups level up their landing pages with 60fps GSAP choreography and conversion-focused polish.",
-      metricOrTag: "10+ Launches",
+        "Wedding photography and cinematic shooting studio capturing candid stories, lighting, and timeless frames.",
+      metricOrTag: "Wedding & Shoot Studio",
       accent: "indigo",
     },
     {
-      id: "hobby-1",
-      title: "Generative Shaders & Creative Coding",
-      kind: "Experiment",
+      id: "spotify",
+      title: "Bumping Spotify",
+      kind: "Hobby",
       description:
-        "Writing custom GLSL raymarching sketches, audio-reactive visuals, and physics sandboxes late at night.",
-      metricOrTag: "GLSL / Canvas",
+        "Always coding or editing with headphones on. Live-synced with my Spotify rotation whenever I am online.",
+      metricOrTag: "Now Playing",
+      link: "https://open.spotify.com",
       accent: "emerald",
     },
     {
-      id: "hobby-2",
-      title: "Street Photography & Espresso",
+      id: "street-photo",
+      title: "Street Photography",
       kind: "Hobby",
       description:
-        "Hunting dramatic golden-hour reflections with a 35mm lens and dialing in single-origin pour-overs.",
-      metricOrTag: "35mm · Coffee",
+        "Wandering Kolkata streets every now and then to catch raw light, shadows, and everyday human moments.",
+      metricOrTag: "Sometimes · 35mm",
       accent: "amber",
+    },
+    {
+      id: "reading",
+      title: "Reading Fiction & Business",
+      kind: "Hobby",
+      description:
+        "Switching between immersive fiction worlds and sharp books on business strategy, systems, and founder craft.",
+      metricOrTag: "Fiction · Business",
+      accent: "cyan",
     },
   ] as SideGigOrHobby[],
 };

@@ -23,7 +23,7 @@ const portalCards = [
   {
     href: "/stack",
     title: "Tech Stacks",
-    description: "Next.js, React 19, TypeScript, GSAP, Motion, WebGL & Cloud.",
+    description: "Flutter, React, Next.js, Vue, Node.js, Firebase, Cloud & SEO.",
     icon: Cpu,
     glow: "indigo" as const,
   },
@@ -44,7 +44,8 @@ const portalCards = [
   {
     href: "/side-gigs",
     title: "Side Gigs & Hobbies",
-    description: "Micro-SaaS, creative GLSL shaders, photography & coffee.",
+    description:
+      "Thetimeliners Kolkata, Lumina Studio, live Spotify, street photo & reading.",
     icon: Gamepad2,
     glow: "amber" as const,
   },
@@ -66,10 +67,10 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
         <div className="mb-6 flex items-center justify-between">
           <h2 className="font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
-            Explore Spaces
+            Explore Portfolio
           </h2>
           <span className="font-mono text-xs text-ink-muted">
-            Interactive 3D Liquid Glass
+            Full-Stack · Mobile · SEO &amp; Marketing
           </span>
         </div>
 

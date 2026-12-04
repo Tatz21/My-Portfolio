@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Debdip · Developer & Motion Studio",
+    name: "Debdip · Full-Stack & Digital Marketing",
     short_name: "Debdip",
     description:
-      "Full-Stack Engineer & Kinetic UI Architect — Case Studies, Tech Stacks, and Shipped Apps.",
+      "Full-Stack Web & Flutter App Developer, Technical SEO, and Digital Marketing Specialist.",
     start_url: "/",
     display: "standalone",
     background_color: "#05070c",

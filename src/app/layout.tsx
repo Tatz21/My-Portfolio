@@ -17,9 +17,9 @@ import { FloatingDock } from "@/components/navigation/FloatingDock";
 import { MobileAppHeader } from "@/components/navigation/MobileAppHeader";
 
 export const metadata: Metadata = {
-  title: "Debdip · Full-Stack & Motion Engineer",
+  title: "Debdip · Full-Stack Developer & Digital Marketer",
   description:
-    "Developer portfolio of Debdip — Full-Stack Engineering, Kinetic UI, Case Studies, and Shipped Apps.",
+    "Portfolio of Debdip — Full-Stack Web & Flutter App Developer, E-commerce Builder, Technical SEO, and Digital Marketing Specialist.",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: "/icon.svg",
