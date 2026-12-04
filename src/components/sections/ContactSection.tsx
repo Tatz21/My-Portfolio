@@ -41,13 +41,13 @@ export function ContactSection() {
 
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Left: Direct Email & Socials */}
-          <div className="space-y-6 lg:col-span-5">
-            <LiquidGlassCard tilt glowColor="cyan" className="p-6 sm:p-8">
+          <div className="min-w-0 space-y-6 lg:col-span-5">
+            <LiquidGlassCard tilt glowColor="cyan" className="p-5 sm:p-8">
               <div className="flex items-center gap-2 font-mono text-xs text-sky-600 dark:text-sky-300">
                 <Mail className="h-4 w-4" />
                 <span>DIRECT LINE</span>
               </div>
-              <h2 className="mt-3 font-display text-2xl font-bold text-ink">
+              <h2 className="mt-3 break-all font-display text-lg font-bold text-ink sm:text-2xl">
                 {profile.email}
               </h2>
               <p className="mt-2 text-sm text-ink-secondary">
@@ -76,11 +76,11 @@ export function ContactSection() {
               </motion.button>
             </LiquidGlassCard>
 
-            <LiquidGlassCard tilt={false} glowColor="indigo" className="p-6 sm:p-8">
+            <LiquidGlassCard tilt={false} glowColor="indigo" className="p-5 sm:p-8">
               <p className="font-mono text-xs text-ink-muted uppercase">
                 Elsewhere on the web
               </p>
-              <div className="mt-4 grid grid-cols-2 gap-3">
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {profile.socials.map((social) => (
                   <motion.a
                     key={social.name}
@@ -88,13 +88,13 @@ export function ContactSection() {
                     target="_blank"
                     rel="noreferrer"
                     whileHover={{ y: -2 }}
-                    className="liquid-glass-pill flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium text-ink transition-colors hover:text-sky-600 dark:hover:text-sky-300"
+                    className="liquid-glass-pill flex min-w-0 items-center justify-between gap-2 rounded-2xl px-4 py-3 text-sm font-medium text-ink transition-colors hover:text-sky-600 dark:hover:text-sky-300"
                   >
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-display font-semibold">
                         {social.name}
                       </p>
-                      <p className="font-mono text-[11px] text-ink-muted">
+                      <p className="truncate font-mono text-[11px] text-ink-muted">
                         {social.handle}
                       </p>
                     </div>
@@ -106,8 +106,8 @@ export function ContactSection() {
           </div>
 
           {/* Right: Interactive Message Form */}
-          <div className="lg:col-span-7">
-            <LiquidGlassCard tilt={false} glowColor="emerald" className="h-full p-6 sm:p-8">
+          <div className="min-w-0 lg:col-span-7">
+            <LiquidGlassCard tilt={false} glowColor="emerald" className="h-full p-5 sm:p-8">
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">
                   Send a message
